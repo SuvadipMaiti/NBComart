@@ -1,0 +1,163 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  color: var(--foreground);
+  background: var(--background);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+/* ================= HIDE SCROLLBAR ================= */
+
+::-webkit-scrollbar {
+  width: 0px;
+  height: 0px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: transparent;
+}
+
+/* Firefox */
+
+* {
+  scrollbar-width: none;
+}
+
+/* IE + Edge */
+
+* {
+  -ms-overflow-style: none;
+}
+
+.ql-container {
+  min-height: 200px;
+}
+
+.ql-editor {
+  min-height: 200px;
+  resize: vertical;
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+
+  .print-area,
+  .print-area * {
+    visibility: visible;
+  }
+
+  .print-area {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    background: white;
+    color: black;
+  }
+}
+
+.reactquill-description img {
+  @apply mx-auto my-4 max-w-full h-auto rounded-2xl;
+}
+
+.reactquill-description p {
+  @apply leading-7;
+}
+
+.reactquill-description h1 {
+  @apply text-3xl font-bold;
+}
+
+.reactquill-description h2 {
+  @apply text-2xl font-bold;
+}
+
+.reactquill-description h3 {
+  @apply text-xl font-bold;
+}
+
+.reactquill-description ul {
+  @apply list-disc pl-6 text-left;
+}
+
+.reactquill-description ol {
+  @apply list-decimal pl-6 text-left;
+}
+
+.reactquill-description a {
+  @apply text-orange-400 underline;
+}
+
+.reactquill-description blockquote {
+  @apply border-l-4 border-orange-400 pl-4 italic;
+}
+
+
+.reactquill-editor {
+  width: 100%;
+}
+
+.reactquill-editor .ql-toolbar {
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom: none;
+  border-radius: 12px 12px 0 0;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.reactquill-editor .ql-container {
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 0 0 12px 12px;
+  background: rgba(0, 0, 0, 0.4);
+}
+
+.reactquill-editor .ql-editor {
+  min-height: 200px;
+  max-height: 250px;
+  overflow-y: auto;
+  color: white;
+  font-size: 14px;
+  word-break: break-word;
+}
+
+.reactquill-editor .ql-editor.ql-blank::before {
+  color: rgba(255, 255, 255, 0.4);
+  font-style: normal;
+}
+
+.reactquill-editor .ql-toolbar.ql-snow {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.reactquill-editor .ql-container,
+.reactquill-editor .ql-toolbar,
+.reactquill-editor .quill {
+  width: 100%;
+  min-width: 0;
+}
